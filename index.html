@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentinel | HFT Market Manipulation Surveillance</title>
+    <meta name="description" content="Next-generation regulatory technology that processes Level-3 tick data in real-time across multiple exchanges, detecting spoofing, layering, and wash trading.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=JetBrains+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="landing-body">
+
+    <!-- ═══ NAVBAR ═══ -->
+    <nav class="navbar">
+        <div class="nav-logo">
+            <div class="nav-logo-mark">S</div>
+            <div class="nav-logo-text"><span>SENTINEL</span> SURVEILLANCE</div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#technology">Technology</a></li>
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="dashboard.html" class="nav-cta">Launch Dashboard →</a></li>
+        </ul>
+    </nav>
+
+    <!-- ═══ HERO ═══ -->
+    <header class="hero">
+        <div class="hero-bg">
+            <div class="hero-grid"></div>
+            <div class="hero-glow-1"></div>
+            <div class="hero-glow-2"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-tag">REAL-TIME · LEVEL-3 · CROSS-EXCHANGE</div>
+            <h1 class="hero-h1">
+                Identify <span class="gradient-text">Market Manipulation</span><br>Before It Strikes
+            </h1>
+            <p class="hero-p">
+                Sentinel processes terabytes of simulated Level-3 HFT tick data across NYSE, NASDAQ & CBOE in real-time, detecting spoofing, layering, wash trading, and coordinated cross-exchange schemes — with a tamper-evident audit trail for regulators.
+            </p>
+            <div class="hero-btns">
+                <a href="dashboard.html" class="btn-hero-primary">⚡ Start Live Simulation</a>
+                <a href="#features"      class="btn-hero-secondary">Explore Features ↓</a>
+            </div>
+            <div class="hero-stats">
+                <div class="hstat">
+                    <span class="hstat-val">&lt;1ms</span>
+                    <span class="hstat-label">Detection Latency</span>
+                </div>
+                <div class="hstat">
+                    <span class="hstat-val">4</span>
+                    <span class="hstat-label">Manipulation Types</span>
+                </div>
+                <div class="hstat">
+                    <span class="hstat-val">3</span>
+                    <span class="hstat-label">Exchanges Monitored</span>
+                </div>
+                <div class="hstat">
+                    <span class="hstat-val">SHA-256</span>
+                    <span class="hstat-label">Immutable Audit Log</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ═══ FEATURES SECTION ═══ -->
+    <section id="features" class="features-section">
+        <div class="section-header">
+            <span class="section-eyebrow">// THREAT DETECTION ENGINE</span>
+            <h2>Four Classes of Manipulation Detected</h2>
+            <p>Sentinel's sliding-window analysis engine monitors every order lifecycle event across all venues simultaneously.</p>
+        </div>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <span class="fc-icon">🎭</span>
+                <span class="fc-badge critical">CRITICAL</span>
+                <h3>Spoofing Detection</h3>
+                <p>Identifies phantom liquidity — massive orders placed on one side of the book to move price, followed by opposite-side execution, then rapid cancellation. Triggers within milliseconds of the cancel event.</p>
+            </div>
+            <div class="feature-card">
+                <span class="fc-icon">📚</span>
+                <span class="fc-badge high">HIGH SEVERITY</span>
+                <h3>Layering Analysis</h3>
+                <p>Detects multiple deceptive orders stacked across sequential price tiers to create artificial depth, trick HFT algorithms into momentum moves, then cancelled in bulk after the manipulator's real trade executes.</p>
+            </div>
+            <div class="feature-card">
+                <span class="fc-icon">🔄</span>
+                <span class="fc-badge critical">CRITICAL</span>
+                <h3>Wash Trade Tracking</h3>
+                <p>Cross-references execution IDs and linked beneficial ownership accounts to identify self-crossing volume designed to fabricate artificial demand. Detects both direct self-trades and colluding entity pairs.</p>
+            </div>
+            <div class="feature-card">
+                <span class="fc-icon">🌐</span>
+                <span class="fc-badge cross">CROSS-VENUE</span>
+                <h3>Cross-Exchange Spoofing</h3>
+                <p>Advanced detection of coordinated schemes where phantom pressure is injected on Exchange A to manipulate the NBBO, while the actual profitable trade is executed on Exchange B — the most sophisticated form of manipulation.</p>
+            </div>
+            <div class="feature-card">
+                <span class="fc-icon">🔗</span>
+                <span class="fc-badge chain">REGULATORY</span>
+                <h3>Immutable Audit Chain</h3>
+                <p>Every alert is written to a blockchain-style SHA-256 linked audit log. Each block references the previous block's hash, making tampering cryptographically detectable. Fully exportable as JSON for regulatory submission.</p>
+            </div>
+            <div class="feature-card">
+                <span class="fc-icon">📊</span>
+                <span class="fc-badge high">ANALYTICS</span>
+                <h3>Real-Time Analytics</h3>
+                <p>Live NBBO consolidated order book across all venues, per-asset price sparkline, tick-stream feed with exchange tagging, and per-category alert counters. All at 20 ticks/second with 200ms render refresh.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ TECHNOLOGY SECTION ═══ -->
+    <section id="technology" class="tech-section">
+        <div class="tech-inner">
+            <div class="tech-text">
+                <span class="section-eyebrow">// UNDER THE HOOD</span>
+                <h2>Built for Speed and Auditability</h2>
+                <p>The entire surveillance pipeline runs client-side with pure JavaScript — an ultra-optimized sliding-window engine with per-entity tracking and cooldown deduplication to eliminate false positives.</p>
+                <div class="tech-list">
+                    <div class="tech-item">
+                        <div class="tech-item-icon">⚡</div>
+                        <div class="tech-item-text">
+                            <b>Sliding-Window Analysis</b>
+                            3-second rolling buffer with O(n) tick pruning for real-time detection without memory bloat.
+                        </div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-item-icon">🌐</div>
+                        <div class="tech-item-text">
+                            <b>Multi-Exchange Order Book</b>
+                            Separate per-symbol, per-exchange order book maps consolidated into real-time NBBO view.
+                        </div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-item-icon">🔒</div>
+                        <div class="tech-item-text">
+                            <b>SHA-256 Block Chain Audit</b>
+                            Every alert is hashed with the previous block's hash — tamper-evident by construction.
+                        </div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-item-icon">🎯</div>
+                        <div class="tech-item-text">
+                            <b>Risk Scoring Engine</b>
+                            Each alert carries a 0–99 risk score based on order size, cancel timing, and cross-venue activity.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tech-visual">
+                <div class="tv-line tv-dim">// Sentinel Detection Pipeline</div>
+                <div class="tv-line tv-cyan">tick → processTick(tick)</div>
+                <div class="tv-line tv-dim">&nbsp;&nbsp;→ tickBuffer.push(tick)</div>
+                <div class="tv-line tv-dim">&nbsp;&nbsp;→ purgeOldTicks(3000ms)</div>
+                <div class="tv-line">&nbsp;</div>
+                <div class="tv-line tv-green">  ✓ checkSpoofing()</div>
+                <div class="tv-line tv-dim">&nbsp;&nbsp;&nbsp;&nbsp;largeAdd + oppExec + cancel</div>
+                <div class="tv-line tv-yellow">  ✓ checkLayering()</div>
+                <div class="tv-line tv-dim">&nbsp;&nbsp;&nbsp;&nbsp;≥3 price tiers + bulk cancel</div>
+                <div class="tv-line tv-red">  ✓ checkWashTrading()</div>
+                <div class="tv-line tv-dim">&nbsp;&nbsp;&nbsp;&nbsp;selfTrade || linkedAccounts</div>
+                <div class="tv-line tv-purple">  ✓ checkCrossExchange()</div>
+                <div class="tv-line tv-dim">&nbsp;&nbsp;&nbsp;&nbsp;addEx≠execEx + cancel</div>
+                <div class="tv-line">&nbsp;</div>
+                <div class="tv-line tv-cyan">  → emitAlert({ riskScore })</div>
+                <div class="tv-line tv-green">  → sha256(prev+alert)</div>
+                <div class="tv-line tv-green">  → auditChain.push(block)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ ARCHITECTURE SECTION ═══ -->
+    <section id="architecture" class="features-section" style="padding-top:60px;">
+        <div class="section-header">
+            <span class="section-eyebrow">// SYSTEM ARCHITECTURE</span>
+            <h2>How The Surveillance Pipeline Works</h2>
+            <p>Four decoupled modules working in concert at 20 ticks per second.</p>
+        </div>
+        <div class="feature-grid" style="grid-template-columns: repeat(4, 1fr);">
+            <div class="feature-card" style="text-align:center;">
+                <span class="fc-icon">🏭</span>
+                <h3>generator.js</h3>
+                <p>Market simulator generating Level-3 ADD / CANCEL / EXECUTE events across 4 assets and 3 exchanges. Includes 4 manipulation injectors.</p>
+            </div>
+            <div class="feature-card" style="text-align:center;">
+                <span class="fc-icon">🔬</span>
+                <h3>detectors.js</h3>
+                <p>SurveillanceDetectors class running 4 independent detection algorithms on a sliding tick buffer with cooldown and risk scoring.</p>
+            </div>
+            <div class="feature-card" style="text-align:center;">
+                <span class="fc-icon">📋</span>
+                <h3>audit.js</h3>
+                <p>Auditor class maintaining a blockchain-style SHA-256 linked audit chain. Supports JSON export and chain integrity verification.</p>
+            </div>
+            <div class="feature-card" style="text-align:center;">
+                <span class="fc-icon">🖥️</span>
+                <h3>app.js</h3>
+                <p>Dashboard controller wiring the simulator → detectors → auditor pipeline. Manages UI rendering, sparkline chart, tabs, and controls.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ CTA SECTION ═══ -->
+    <section class="cta-section">
+        <h2>Ready to See It In Action?</h2>
+        <p>Launch the live simulation dashboard and inject real manipulation scenarios — watch the detection engine catch them in real time.</p>
+        <a href="dashboard.html" class="btn-hero-primary" style="display:inline-flex;">
+            ⚡ Launch Live Dashboard
+        </a>
+    </section>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer>
+        <div class="footer-logo">SENTINEL SURVEILLANCE</div>
+        <div class="footer-copy">© 2026 Regulatory Technology Platform — Pure HTML / CSS / JS</div>
+        <div class="footer-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="#features">Features</a>
+            <a href="#technology">Technology</a>
+        </div>
+    </footer>
+
+</body>
+</html>

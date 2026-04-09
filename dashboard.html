@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentinel | Live Surveillance Dashboard</title>
+    <meta name="description" content="Real-time HFT market manipulation surveillance dashboard monitoring Level 3 order book data across multiple exchanges.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=JetBrains+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+
+    <!-- ═══ TOP ALERT BAR ═══ -->
+    <div class="alert-bar" id="alert-bar">◉ STATUS: SENTINEL ACTIVELY MONITORING CONSOLIDATED MARKET DATA...</div>
+
+    <!-- ═══ MAIN WRAP ═══ -->
+    <div class="dash-root">
+
+        <!-- ── LEFT SIDEBAR ── -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <span class="logo-mark">S</span>
+                <span class="logo-text">SENTINEL</span>
+            </div>
+
+            <!-- Live Prices -->
+            <div class="sidebar-section">
+                <div class="sidebar-label">LIVE PRICES</div>
+                <div class="asset-list">
+                    <div class="asset-item">
+                        <span class="asset-sym">AAPL</span>
+                        <span class="asset-cls">Equity</span>
+                        <span class="asset-px" id="price-AAPL">$182.50</span>
+                    </div>
+                    <div class="asset-item">
+                        <span class="asset-sym">TSLA</span>
+                        <span class="asset-cls">Equity</span>
+                        <span class="asset-px" id="price-TSLA">$248.00</span>
+                    </div>
+                    <div class="asset-item">
+                        <span class="asset-sym">SPY</span>
+                        <span class="asset-cls">ETF</span>
+                        <span class="asset-px" id="price-SPY">$524.10</span>
+                    </div>
+                    <div class="asset-item">
+                        <span class="asset-sym">BTC</span>
+                        <span class="asset-cls">Crypto</span>
+                        <span class="asset-px" id="price-BTC">$68,250</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="sidebar-section">
+                <div class="sidebar-label">DETECTION STATS</div>
+                <div class="stat-list">
+                    <div class="stat-row">
+                        <span class="stat-name">Ticks Processed</span>
+                        <span class="stat-val accent" id="stat-ticks">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-name">🎭 Spoofing</span>
+                        <span class="stat-val danger" id="stat-spoof">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-name">📚 Layering</span>
+                        <span class="stat-val warning" id="stat-layer">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-name">🔄 Wash Trades</span>
+                        <span class="stat-val danger" id="stat-wash">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-name">🌐 Cross-Exchange</span>
+                        <span class="stat-val critical" id="stat-cross">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exchanges -->
+            <div class="sidebar-section">
+                <div class="sidebar-label">EXCHANGES</div>
+                <div class="exchange-list">
+                    <div class="exchange-dot green">NYSE <span class="dot-pulse"></span></div>
+                    <div class="exchange-dot green">NASDAQ <span class="dot-pulse"></span></div>
+                    <div class="exchange-dot green">CBOE <span class="dot-pulse"></span></div>
+                </div>
+            </div>
+
+            <!-- Nav -->
+            <div class="sidebar-nav">
+                <a href="index.html" class="snav-link">⟵ Home</a>
+            </div>
+        </aside>
+
+        <!-- ── MAIN CONTENT ── -->
+        <main class="dash-main">
+
+            <!-- ── TOP HEADER ROW ── -->
+            <header class="dash-header">
+                <div class="dash-title">
+                    <h1>L3 Manipulation Surveillance</h1>
+                    <div class="dash-subtitle">Multi-Exchange · Real-Time · Auditable</div>
+                </div>
+
+                <!-- Alert count badge -->
+                <div class="alert-badge-wrap">
+                    <div class="alert-badge">
+                        <span class="badge-label">ALERTS</span>
+                        <span class="badge-number" id="alert-count-badge">0</span>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="controls">
+                    <div class="ctrl-group">
+                        <div class="ctrl-label">INJECT SCENARIO</div>
+                        <div class="ctrl-btns">
+                            <button id="btn-spoof"  class="btn-inject spoof"  title="Inject a spoofing event">🎭 Spoofing</button>
+                            <button id="btn-layer"  class="btn-inject layer"  title="Inject layering">📚 Layering</button>
+                            <button id="btn-wash"   class="btn-inject wash"   title="Inject wash trade">🔄 Wash Trade</button>
+                            <button id="btn-cross"  class="btn-inject cross"  title="Cross-exchange spoofing">🌐 Cross-Venue</button>
+                        </div>
+                    </div>
+                    <div class="ctrl-group">
+                        <div class="ctrl-label">SYSTEM</div>
+                        <div class="ctrl-btns">
+                            <button id="btn-pause"   class="btn-sys">⏸ Pause</button>
+                            <button id="btn-verify"  class="btn-sys verify">🔒 Verify Chain</button>
+                            <button id="btn-export"  class="btn-sys export">⬇ Export Log</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ── SYMBOL TABS ── -->
+            <div class="sym-tabs">
+                <button class="sym-tab active" data-symbol="AAPL">AAPL <span class="tab-ex">NYSE</span></button>
+                <button class="sym-tab"        data-symbol="TSLA">TSLA <span class="tab-ex">NASDAQ</span></button>
+                <button class="sym-tab"        data-symbol="SPY" >SPY  <span class="tab-ex">CBOE</span></button>
+                <button class="sym-tab"        data-symbol="BTC" >BTC  <span class="tab-ex">CBOE</span></button>
+            </div>
+
+            <!-- ── 3-COLUMN MAIN GRID ── -->
+            <div class="dash-grid">
+
+                <!-- COL 1: Order Book -->
+                <section class="panel panel-book">
+                    <div class="panel-title">
+                        <span>📖 Consolidated L3 Order Book</span>
+                        <span class="panel-tag">NBBO</span>
+                    </div>
+                    <div class="book-labels">
+                        <span>QTY</span><span>PRICE</span>
+                        <span>PRICE</span><span>QTY</span>
+                    </div>
+                    <div class="book-cols">
+                        <!-- ASKS -->
+                        <div class="book-side asks-side">
+                            <div class="book-col-head ask-head">ASKS</div>
+                            <div class="book-scroll" id="book-asks"></div>
+                        </div>
+                        <div class="book-divider">
+                            <div class="spread-label" id="book-spread">NBBO SPREAD</div>
+                        </div>
+                        <!-- BIDS -->
+                        <div class="book-side bids-side">
+                            <div class="book-col-head bid-head">BIDS</div>
+                            <div class="book-scroll" id="book-bids"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- COL 2: Price Chart + Feed -->
+                <section class="panel panel-center">
+                    <!-- Sparkline price chart -->
+                    <div class="panel-title">
+                        <span>📈 Price History</span>
+                        <span class="panel-tag live-pulse">LIVE</span>
+                    </div>
+                    <div class="sparkline-wrap">
+                        <canvas id="price-sparkline"></canvas>
+                    </div>
+
+                    <!-- Tick Feed -->
+                    <div class="panel-title mt-sm">
+                        <span>⚡ L3 Tick Stream</span>
+                    </div>
+                    <div class="market-feed" id="market-feed"></div>
+                </section>
+
+                <!-- COL 3: Audit Log -->
+                <section class="panel panel-audit">
+                    <div class="panel-title">
+                        <span>🔗 Immutable Audit Chain</span>
+                        <span class="panel-tag chain-tag">SHA-256</span>
+                    </div>
+                    <div class="audit-log" id="audit-log">
+                        <div class="audit-placeholder">
+                            <div class="pulse-ring"></div>
+                            <p>Monitoring… Alerts will appear here.</p>
+                        </div>
+                    </div>
+                </section>
+
+            </div><!-- /dash-grid -->
+        </main>
+    </div><!-- /dash-root -->
+
+    <script src="generator.js"></script>
+    <script src="detectors.js"></script>
+    <script src="audit.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
